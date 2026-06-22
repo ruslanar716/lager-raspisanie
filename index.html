@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мужская экспедиция — расписание для родителей</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --parchment:#ECE6D6;
+    --parchment-2:#E2DBC6;
+    --ink:#2B2A22;
+    --forest:#2F4A3A;
+    --forest-2:#243A2D;
+    --ember:#C1502E;
+    --brass:#A98344;
+    --night:#1C2B30;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--parchment);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.5;
+  }
+  .page{max-width:880px;margin:0 auto;padding:0 20px 60px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:var(--forest);
+    color:var(--parchment);
+    margin:0 -20px 0;
+    padding:38px 24px 30px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(236,230,214,.05) 0 1px, transparent 1px 26px);
+    pointer-events:none;
+  }
+  .hero-eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--brass);
+    margin:0 0 10px;
+  }
+  .hero h1{
+    font-family:'Oswald',sans-serif;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:.01em;
+    font-size:clamp(28px,6vw,42px);
+    margin:0 0 8px;
+    line-height:1.08;
+  }
+  .hero p{
+    margin:0;
+    max-width:520px;
+    color:#D9D2BC;
+    font-size:15.5px;
+  }
+
+  /* ---------- QUICK FACTS ---------- */
+  .quickfacts{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:var(--brass);
+    margin:0 -20px 36px;
+  }
+  .quickfacts div{
+    background:var(--parchment-2);
+    padding:16px 18px;
+  }
+  .quickfacts .label{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--forest-2);
+    opacity:.75;
+    margin-bottom:4px;
+  }
+  .quickfacts .value{
+    font-family:'Oswald',sans-serif;
+    font-weight:600;
+    font-size:17px;
+    color:var(--ink);
+  }
+  @media (max-width:560px){
+    .quickfacts{grid-template-columns:1fr;}
+  }
+
+  /* ---------- BADGES OVERVIEW ---------- */
+  .badges-block{
+    margin:0 0 40px;
+  }
+  .badges-block h2{
+    font-family:'Oswald',sans-serif;
+    text-transform:uppercase;
+    font-size:15px;
+    letter-spacing:.08em;
+    color:var(--forest-2);
+    margin:0 0 4px;
+  }
+  .badges-block .sub{
+    font-size:13.5px;
+    color:#5b5a4d;
+    margin:0 0 16px;
+  }
+  .badges-row{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:10px;
+  }
+  @media (max-width:680px){
+    .badges-row{grid-template-columns:repeat(2,1fr);}
+  }
+  .badge-card{
+    background:#fff;
+    border:1px solid var(--brass);
+    border-radius:2px;
+    padding:12px 10px;
+    text-align:center;
+  }
+  .badge-card .ic{font-size:22px;display:block;margin-bottom:6px;}
+  .badge-card .nm{
+    font-family:'Oswald',sans-serif;
+    font-size:12.5px;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:.02em;
+    color:var(--forest-2);
+  }
+
+  /* ---------- ROUTE / TIMELINE ---------- */
+  .route{
+    position:relative;
+    padding-left:46px;
+  }
+  .route::before{
+    content:"";
+    position:absolute;
+    left:17px; top:6px; bottom:6px;
+    width:2px;
+    background:repeating-linear-gradient(
+      to bottom, var(--brass) 0 6px, transparent 6px 12px
+    );
+  }
+  .day{
+    position:relative;
+    margin-bottom:30px;
+  }
+  .day:last-child{margin-bottom:0;}
+  .waypoint{
+    position:absolute;
+    left:-46px; top:0;
+    width:36px; height:36px;
+    border-radius:50%;
+    background:var(--forest);
+    border:2px solid var(--parchment);
+    box-shadow:0 0 0 2px var(--brass);
+    color:var(--parchment);
+    font-family:'JetBrains Mono',monospace;
+    font-weight:700;
+    font-size:13px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .day-highlight .waypoint{
+    background:var(--ember);
+  }
+  .card{
+    background:#fff;
+    border:1px solid #DAD2B8;
+    border-radius:3px;
+    overflow:hidden;
+  }
+  .day-highlight .card{
+    border-color:var(--ember);
+    border-width:1.5px;
+  }
+  .card-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:10px;
+    flex-wrap:wrap;
+    padding:14px 18px 12px;
+    background:var(--parchment-2);
+    border-bottom:1px solid #DAD2B8;
+  }
+  .card-head .when{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    color:var(--forest-2);
+    opacity:.8;
+  }
+  .card-head h3{
+    margin:2px 0 0;
+    font-family:'Oswald',sans-serif;
+    font-weight:600;
+    text-transform:uppercase;
+    font-size:17px;
+    letter-spacing:.01em;
+    color:var(--ink);
+    flex-basis:100%;
+  }
+  .badge-pill{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    background:var(--ember);
+    color:#fff;
+    padding:4px 9px;
+    border-radius:20px;
+    white-space:nowrap;
+  }
+  .schedule{
+    list-style:none;
+    margin:0;
+    padding:14px 18px 16px;
+  }
+  .schedule li{
+    display:flex;
+    gap:14px;
+    padding:5px 0;
+    font-size:14px;
+    border-bottom:1px dashed #EAE3CC;
+  }
+  .schedule li:last-child{border-bottom:none;}
+  .schedule time{
+    flex:0 0 92px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;
+    color:var(--forest-2);
+    padding-top:1px;
+  }
+  .note-flag{
+    margin:0;
+    padding:10px 18px 16px;
+    font-size:13px;
+    color:var(--ember);
+    font-weight:600;
+    background:#FBF1EC;
+    border-top:1px dashed #EAD4C8;
+  }
+
+  footer{
+    margin-top:46px;
+    padding-top:18px;
+    border-top:1px solid var(--brass);
+    font-size:13px;
+    color:#5b5a4d;
+  }
+  footer a{color:var(--forest-2);}
+
+  @media print{
+    .hero::before{display:none;}
+    .route::before{background:#999;}
+    body{background:#fff;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hero">
+    <p class="hero-eyebrow">⛺ Расписание смены · для родителей</p>
+    <h1>Мужская экспедиция:<br>10 дней силы и характера</h1>
+    <p>Подробный план каждого дня — мальчики 7–16 лет, смена с ночным пребыванием. Нагрузка и формат заданий адаптируются вожатыми по возрасту внутри одной программы дня.</p>
+  </div>
+
+  <div class="quickfacts">
+    <div>
+      <div class="label">Заезд</div>
+      <div class="value">6 июля, Пн, с 10:00</div>
+    </div>
+    <div>
+      <div class="label">Выезд</div>
+      <div class="value">15 июля, Ср, после 15:00</div>
+    </div>
+    <div>
+      <div class="label">Контакты</div>
+      <div class="value">+7 986 718-74-18</div>
+    </div>
+  </div>
+
+  <div class="badges-block">
+    <h2>Система достижений</h2>
+    <p class="sub">Каждый участник проходит личный путь развития — 5 знаков отличия за смену.</p>
+    <div class="badges-row">
+      <div class="badge-card"><span class="ic">🦁</span><span class="nm">Смелость</span></div>
+      <div class="badge-card"><span class="ic">🛡️</span><span class="nm">Дисциплина</span></div>
+      <div class="badge-card"><span class="ic">🤝</span><span class="nm">Помощь команде</span></div>
+      <div class="badge-card"><span class="ic">⭐</span><span class="nm">Лидерство</span></div>
+      <div class="badge-card"><span class="ic">🧭</span><span class="nm">Новые навыки</span></div>
+    </div>
+  </div>
+
+  <div class="route">
+
+    <!-- DAY 1 -->
+    <article class="day day-highlight">
+      <div class="waypoint">1</div>
+      <div class="card">
+        <div class="card-head">
+          <span class="when">6 июля · Понедельник</span>
+          <h3>⛺ Заезд и знакомство</h3>
+        </div>
+        <ul class="schedule">
+          <li><time>10:00–12:30</time><span>Заезд, регистрация, расселение по командам</span></li>
+          <li><time>13:00</time><span>Обед</span></li>
+          <li><time>14:00–16:00</time><span>Знакомство, командные игры, распределение по отрядам</span></li>
+          <li><time>16:00–17:00</time><span>Экскурсия по лагерю, инструктаж по безопасности</span></li>
+          <li><time>17:00–18:30</time><span>Свободное время, обустройство</span></li>
+          <li><time>19:30</time><span>Ужин</span></li>
+          <li><time>20:00–21:30</time><span>Торжественное открытие смены, костёр знакомства</span></li>
+          <li><time>22:00</time><span>Отбой</span></li>
+        </ul>
+        <p class="note-flag">⚑ Родителям: пожалуйста, привозите детей с 10:00, регистрация займёт 15–20 минут на ребёнка.</p>
+      </div>
+    </article>
+
+    <!-- DAY 2 -->
+    <article class="day">
+      <div class="waypoint">2</div>
+      <div class="card">
+        <div class="card-head">
+          <span class="when">7 июля · Вторник</span>
+          <h3>🥋 Школа силы</h3>
+          <span class="badge-pill">🏅 Дисциплина</span>
+        </div>
+        <ul class="schedule">
+          <li><time>08:00</time><span>Подъём, зарядка</span></li>
+          <li><time>08:30</time><span>Завтрак</span></li>
+          <li><time>09:30–12:30</time><span>Основы единоборств, самооборона</span></li>
+          <li><time>13:00</time><span>Обед</span></li>
+          <li><time>14:30–17:00</time><span>Техника движений, контроль тела, выносливость</span></li>
+          <li><time>17:30</time><span>Полдник</span></li>
+          <li><time>18:00–19:00</time><span>Мужской клуб: «Ответственность»</span></li>
+          <li><time>19:30</time><span>Ужин</span></li>
+          <li><time>20:00–21:30</time><span>Вечер восстановления: разговоры у костра, подведение итогов дня</span></li>
+          <li><time>22:00</time><span>Отбой</span></li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- DAY 3 -->
+    <article class="day">
+      <div class="waypoint">3</div>
+      <div class="card">
+        <div class="card-head">
+          <span class="when">8 июля · Среда</span>
+          <h3>🧗 Испытание ловкости</h3>
+        </div>
+        <ul class="schedule">
+          <li><time>08:00</time><span>Подъём, зарядка</span></li>
+          <li><time>08:30</time><span>Завтрак</span></li>
+          <li><time>09:30–12:30</time><span>Паркур, полоса препятствий (гонка героев)</span></li>
+          <li><time>13:00</time><span>Обед</span></li>
+          <li><time>14:30–17:00</time><span>Командные задания, тренировка реакции и смекалки</span></li>
+          <li><time>17:30</time><span>Полдник</span></li>
+          <li><time>18:00–19:00</time><span>Мужской клуб: «Уважение»</span></li>
+          <li><time>19:30</time><span>Ужин</span></li>
+          <li><time>20:00–21:30</time><span>Вечер восстановления: костёр, разговоры</span></li>
+          <li><time>22:00</time><span>Отбой</span></li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- DAY 4 -->
+    <article class="day">
+      <div class="waypoint">4</div>
+      <div class="card">
+        <div class="card-head">
+          <span class="when">9 июля · Четверг</span>
+          <h3>🏹 Школа меткости</h3>
+        </div>
+        <ul class="schedule">
+          <li><time>08:00</time><span>Подъём, зарядка</span></li>
+          <li><time>08:30</time><span>Завтрак</span></li>
+          <li><time>09:30–12:30</time><span>Стрельба из лука</span></li>
+          <li><time>13:00</time><span>Обед</span></li>
+          <li><time>14:30–17:00</time><span>Стрельба из арбалета, задания на точность и концентрацию</span></li>
+          <li><time>17:30</time><span>Полдник</span></li>
+          <li><time>18:00–19:00</time><span>Мужской клуб: «Умение держать слово»</span></li>
+          <li><time>19:30</time><span>Ужин</span></li>
+          <li><time>20:00–21:30</time><span>Вечер восстановления: спокойные игры</span></li>
+          <li><time>22:00</time><span>Отбой</span></li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- DAY 5 -->
+    <article class="day">
+      <div class="waypoint">5</div>
+      <div class="card">
+        <div class="card-head">
+          <span class="when">10 июля · Пятница</span>
+          <h3>🚙 День приключений</h3>
+          <span class="badge-pill">🏅 Смелость</span>
+        </div>
+        <ul class="schedule">
+          <li><time>08:00</time><span>Подъём, зарядка</span></li>
+          <li><time>08:30</time><span>Завтрак</span></li>
+          <li><time>09:30–12:30</time><span>Дрон-рейсинг, катание на квадроциклах</span></li>
+          <li><time>13:00</time><span>Обед</span></li>
+          <li><time>14:30–17:00</time><span>Ориентирование на местности, поиск маршрута, задания на выживание</span></li>
+          <li><time>17:30</time><span>Полдник</span></li>
+          <li><time>18:00–19:00</time><span>Мужской клуб: «Управление эмоциями»</span></li>
+          <li><time>19:30</time><span>Ужин</span></li>
+          <li><time>20:00–21:30</time><span>Вечер восстановления: подведение итогов дня</span></li>
+          <li><time>22:00</time><span>Отбой</span></li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- DAY 6 -->
+    <article class="day">
+      <div class="waypoint">6</div>
+      <div class="card">
+        <div class="card-head">
+          <span class="when">11 июля · Суббота</span>
+          <h3>🌊 Большой водный день</h3>
+          <span class="badge-pill">🏅 Помощь команде</span>
+        </div>
+        <ul class="schedule">
+          <li><time>08:00</time><span>Подъём, зарядка</span></li>
+          <li><time>08:30</time><span>Завтрак</span></li>
+          <li><time>09:30–12:30</time><span>Водные битвы, гидробол</span></li>
+          <li><time>13:00</time><span>Обед</span></li>
+          <li><time>14:30–17:00</time><span>Командные гонки на воде, весёлые испытания</span></li>
+          <li><time>17:30</time><span>Полдник</span></li>
+          <li><time>18:00–19:00</time><span>Мужской клуб: «Постановка целей»</span></li>
+          <li><time>19:30</time><span>Ужин</span></li>
+          <li><time>20:00–21:30</time><span>Вечер восстановления: костёр</span></li>
+          <li><time>22:00</time><span>Отбой</span></li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- DAY 7 -->
+    <article class="day day-highlight">
+      <div class="waypoint">7</div>
+      <div class="card">
+        <div class="card-head">
+          <span class="when">12 июля · Воскресенье</span>
+          <h3>🔥 Поход с ночёвкой</h3>
+          <span class="badge-pill">🏅 Новые навыки</span>
+        </div>
+        <ul class="schedule">
+          <li><time>08:00</time><span>Подъём, завтрак</span></li>
+          <li><time>09:30</time><span>Инструктаж по технике безопасности на маршруте, сбор рюкзаков</span></li>
+          <li><time>10:00–14:00</time><span>Переход к месту стоянки, привал, обед в полевых условиях</span></li>
+          <li><time>14:00–16:00</time><span>Установка лагеря: палатки, костровое место</span></li>
+          <li><time>16:00–18:30</time><span>Ориентирование, поиск маршрута на местности</span></li>
+          <li><time>19:00</time><span>Приготовление еды на костре, ужин</span></li>
+          <li><time>20:30–22:00</time><span>Ночные испытания</span></li>
+          <li><time>22:30</time><span>Отбой в палатках</span></li>
+        </ul>
+        <p class="note-flag">⚑ Ночь дети проводят вне основного лагеря, под присмотром двух инструкторов на группу.</p>
+      </div>
+    </article>
+
+    <!-- DAY 8 -->
+    <article class="day">
+      <div class="waypoint">8</div>
+      <div class="card">
+        <div class="card-head">
+          <span class="when">13 июля · Понедельник</span>
+          <h3>🎨 Возвращение и творческая мастерская</h3>
+        </div>
+        <ul class="schedule">
+          <li><time>08:00</time><span>Подъём в полевых условиях, сбор лагеря</span></li>
+          <li><time>09:00</time><span>Завтрак, переход обратно в основной лагерь</span></li>
+          <li><time>12:00</time><span>Прибытие, обед</span></li>
+          <li><time>14:00–17:00</time><span>Творческая мастерская: вещи своими руками</span></li>
+          <li><time>17:30</time><span>Полдник</span></li>
+          <li><time>18:00–21:00</time><span>Вечер восстановления: баня (после похода — обязательно)</span></li>
+          <li><time>19:30</time><span>Ужин</span></li>
+          <li><time>22:00</time><span>Отбой</span></li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- DAY 9 -->
+    <article class="day">
+      <div class="waypoint">9</div>
+      <div class="card">
+        <div class="card-head">
+          <span class="when">14 июля · Вторник</span>
+          <h3>🏆 Командные чемпионаты</h3>
+          <span class="badge-pill">🏅 Лидерство</span>
+        </div>
+        <ul class="schedule">
+          <li><time>08:00</time><span>Подъём, зарядка</span></li>
+          <li><time>08:30</time><span>Завтрак</span></li>
+          <li><time>09:30–12:30</time><span>Соревнования между командами, интеллектуальные игры</span></li>
+          <li><time>13:00</time><span>Обед</span></li>
+          <li><time>14:30–16:30</time><span>Финальное испытание — личное и командное</span></li>
+          <li><time>17:00</time><span>Церемония посвящения участников</span></li>
+          <li><time>17:30</time><span>Полдник</span></li>
+          <li><time>19:30</time><span>Прощальный костёр, разговор Мужского клуба: «Уверенность в себе»</span></li>
+          <li><time>22:00</time><span>Отбой (особый вечер — чуть позже обычного)</span></li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- DAY 10 -->
+    <article class="day day-highlight">
+      <div class="waypoint">10</div>
+      <div class="card">
+        <div class="card-head">
+          <span class="when">15 июля · Среда</span>
+          <h3>🌟 Финал и отъезд</h3>
+        </div>
+        <ul class="schedule">
+          <li><time>08:00</time><span>Подъём, завтрак</span></li>
+          <li><time>09:00–10:00</time><span>Сбор вещей, уборка территории</span></li>
+          <li><time>10:00–12:00</time><span>Показательные выступления для родителей</span></li>
+          <li><time>12:00–13:00</time><span>Церемония награждения, вручение «истории роста» каждого участника</span></li>
+          <li><time>13:00–14:30</time><span>Свободное время, фото на память, общение с родителями</span></li>
+          <li><time>15:00</time><span>Праздничный обед — вместе с родителями</span></li>
+          <li><time>~16:00</time><span>Отъезд, передача детей родителям</span></li>
+        </ul>
+        <p class="note-flag">⚑ Родителям: ждём вас к 10:00 на показательные выступления. Дети передаются родителям лично после праздничного обеда, ориентировочно с 16:00.</p>
+      </div>
+    </article>
+
+  </div>
+
+  <footer>
+    Расписание ориентировочное — время отдельных блоков может смещаться на ±30 минут по погоде и темпу группы. Точную информацию по дню заезда и отъезда уточнит ваш вожатый.<br><br>
+    Вопросы и связь: <a href="tel:+79867187418">+7 986 718-74-18</a> · Telegram <a href="https://t.me/Decatlonec">@Decatlonec</a>
+  </footer>
+
+</div>
+</body>
+</html>
